@@ -36,7 +36,10 @@ export function SectionHeader({ index, kicker, title, description, action }: Sec
           {/* Máscara: cada letra sobe de dentro da linha. O padding extra evita cortar acentos (Ó, É). */}
           {/* O gatilho fica no contêiner: as letras começam fora da máscara (recortadas) e nunca
               seriam consideradas "visíveis" sozinhas. */}
+          {/* key={title}: ao trocar de idioma a máscara é recriada e as letras sobem de novo. Sem isso,
+              letras a mais (Journey → Trajetória) nasceriam escondidas e o whileInView "once" já teria rodado. */}
           <motion.span
+            key={title}
             aria-hidden="true"
             className="-mt-[0.16em] inline-flex overflow-hidden pt-[0.16em]"
             initial={reduceMotion ? false : "hidden"}
